@@ -162,15 +162,7 @@ class NbClientApp(JupyterApp):
 
     def get_notebooks(self) -> list[str]:
         """Get the notebooks for the app."""
-        # If notebooks were provided from the command line, use those
-        if self.extra_args:
-            notebooks = self.extra_args
-        # If not, look to the class attribute
-        else:
-            notebooks = self.notebooks
-
-        # Return what we got.
-        return notebooks
+        return self.extra_args
 
     def run_notebook(self, notebook_path: str) -> None:
         """Run a notebook by path."""
